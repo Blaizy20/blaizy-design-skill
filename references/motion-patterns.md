@@ -17,12 +17,13 @@ Keep off-screen sections cleanly hidden until the user actually scrolls to them,
 
 ---
 
-## 2. Tactile Hover Lift (Navigation & Actions)
+## 2. Tactile Hover Lift, Icon Micro-Motion & Modal Transitions
 
 - Nav links and primary actions should respond with a crisp vertical lift rather than a flat color swap:
-  - `transform: translateY(-2px)` over `240ms–280ms cubic-bezier(0.22, 1, 0.36, 1)`.
+  - `transform: translateY(-2px)` over `240ms–280ms cubic-bezier(0.22, 1, 0.36, 1)`, with subtle tactile press (`scale(0.97)`) on `:active`.
   - Subtle background contrast + soft drop shadow (`0 6px 16px rgba(0, 0, 0, 0.28)` on dark, soft crisp elevation on light).
-  - Directional arrows inside CTA buttons glide `translateX(3px)` on hover.
+  - Action icons respond smoothly on hover: directional arrows glide `translateX(3px)` and creation `+` icons rotate cleanly (`rotate(90deg) scale(1.08)` over `320ms`).
+- **Action Modals & Creation Dialogs:** Never let create/form dialogs pop abruptly in or out. Animate backdrop opacity (`~260ms`) together with a crisp subtle dialog lift + scale reveal (`translateY(16px) scale(0.95) → translateY(0) scale(1)` over `~320ms–340ms cubic-bezier(0.22, 1, 0.36, 1)`), reversing cleanly on close (`~220ms`).
 
 ---
 
