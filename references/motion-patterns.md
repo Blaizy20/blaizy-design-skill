@@ -65,10 +65,10 @@ When clicking a compact tile to read an article or detailed record:
 
 ---
 
-## 6. Guided Anchor Scrolling & Arrival Highlight (No Jarring Teleports)
+## 6. Guided Navigation: Anchor Glide vs. Multi-Page View Transitions
 
-Never allow `<a href="#section">` navbar links or in-page jump buttons to instantly teleport the user without context:
-
-1. **Intercept & Measure:** Prevent default hash jump; calculate target Y offset minus sticky navbar clearance (e.g., `80px–88px`) and set `scroll-margin-top` on target sections.
-2. **Smooth Eased Glide:** Animate scroll over `520ms–950ms` proportional to travel distance using `easeInOutCubic` (falling back to instant jump when `prefers-reduced-motion` is enabled).
-3. **Subtle Arrival Highlight:** Once the scroll settles, apply a temporary `.is-arrived` class (`~1.3s`) to the section's header or focal panel that plays a brief, restrained accent halo/wash (`0% → 28% peak → 100% fade`) so the user's eye locks effortlessly onto the arrived section without clutter.
+- **Single-Page / Marketing / Story Sites (`<a href="#section">`):** Never let anchor links abruptly teleport the viewport:
+  1. **Intercept & Measure:** Prevent default hash jump; calculate target Y offset minus sticky navbar clearance (e.g., `80px–88px`) and set `scroll-margin-top` on target sections.
+  2. **Smooth Eased Glide:** Animate scroll over `520ms–950ms` proportional to travel distance using `easeInOutCubic` (falling back to instant jump when `prefers-reduced-motion` is enabled).
+  3. **Subtle Arrival Highlight:** Once the scroll settles, apply a temporary `.is-arrived` class (`~1.3s`) to the section's header or focal panel that plays a brief, restrained accent halo/wash (`0% → 28% peak → 100% fade`) so the user's eye locks effortlessly onto the arrived section without clutter.
+- **Multi-Page Apps & Dashboards:** Keep sidebar/navbar buttons navigating to **dedicated pages or routed views** rather than collapsing the whole app into one scrolling page. Use a brief, calm content cross-fade / subtle upward settle (`~240ms–320ms`) when switching views.

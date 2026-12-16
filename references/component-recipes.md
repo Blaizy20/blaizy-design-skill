@@ -6,8 +6,8 @@
 
 ## Page Layout Archetypes (Pick or Blend by Domain)
 
-1. **Tool-First Workbench** *(apps, utilities, dashboards, local-first tools)*
-   - Compact top bar + concise 1-line orientation header, putting the **live interactive workspace immediately above the fold** (split-pane or filterable directory + inspector), with compact technical/product details below.
+1. **Tool-First Workbench / Multi-Page Dashboard** *(apps, utilities, admin dashboards, local-first tools)*
+   - Persistent sidebar rail or compact top bar where each nav item opens its own **dedicated page/view** (Overview, Projects, Billing, Settings — rather than cramming every tool onto one long scrolling page), putting live actionable workspace content immediately above the fold.
 2. **Editorial Publication / Magazine** *(blogs, travel guides, journals, cultural brands)*
    - Masthead header with hairline rules, expressive typographic opener paired with a featured excerpt or visual spread, alternating asymmetric editorial chapters, numbered ledger index with fullscreen article transitions.
 3. **Visual Story Chapters** *(hardware, food/drink, design studios, physical products)*
