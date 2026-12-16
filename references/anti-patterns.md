@@ -1,0 +1,38 @@
+# Anti-Patterns Matrix (Slop Tell → Crafted Replacement)
+
+Use this lookup whenever auditing or refactoring a generated UI. Every rule below targets a specific, recognizable "vibecoded" tell.
+
+| # | AI Slop Tell (Never Ship) | Crafted Replacement |
+| :- | :------------------------ | :------------------ |
+| 1 | Emojis used as icons, search glyphs, stars, or feature markers (`✨`, `⚡`, `🔍`, `🚀`, `💡`) | Crisp, uniform inline SVGs (`stroke-width: 1.5–1.75`) |
+| 2 | Decorative eyebrow pills above headings (`✨ Introducing 2.0`, `⚡ CAPABILITIES`) | Delete completely; let headings and spacing establish hierarchy |
+| 3 | Colored `border-left: 3px solid accent` stripes on cards or CTA boxes | Structural borders, typography contrast, or single-card color inversion |
+| 4 | Giant purple/cyan/rainbow gradient CTA banner at bottom of page | Restrained architectural panel with subtle top highlight + crisp contrast button |
+| 5 | Cold monospace ("code") font plastered over labels, metadata, and disclaimers | Refined human sans-serif for UI; editorial serif for long-form reading |
+| 6 | Default-centering every hero, heading, and CTA regardless of purpose | Left-align by default so horizontal space is actively used |
+| 7 | Stranding 3–4 nav links awkwardly in dead-center of the header | Group links cleanly beside the brand mark (with a hairline separator) or right-aligned with actions |
+| 8 | Dry flat highlight on header link hover | Subtle upward hover lift (`translateY(-2px)`) with soft depth |
+| 9 | Ambiguous abstract shape logo + brand name set in plain body font | Recognizable domain emblem SVG + bespoke wordmark font/styling |
+| 10 | Ragged, uneven headline wraps leaving lonely orphan words | Tight, purposeful copy with `text-wrap: balance` and clean line rhythm |
+| 11 | Technical developer jargon in user-facing copy (*"Local-first sync reliability"*) | Plain everyday benefits (*"Always available, even offline"*) |
+| 12 | 4 identical stat boxes lined up flat in one horizontal row | Asymmetric proof cluster with clear visual weight hierarchy |
+| 13 | Chunky fake block-bar graphics or stray floating dots on metric cards | Realistic interactive SVG line/area graph with gridlines, axes, and hover readouts |
+| 14 | Every metric card styled identically (no visual anchor for trust) | Invert colors cleanly on **exactly ONE** key trust card per cluster |
+| 15 | 3 identical feature cards on one axis with pastel emoji box in top-left | Multi-axis asymmetric layout (e.g., tall left showcase + 2 stacked horizontal cards) with real UI previews |
+| 16 | Section subtitle stranded far away on the right where readers miss it | Stack section subtitles directly beneath their heading |
+| 17 | Awkward empty vacant space in the middle of a tall vertical bento card | Fill vertical rhythm purposefully (e.g., preview + note + step progression) |
+| 18 | Static, lifeless capability mockups | Hover-activated looping interactive mini-demos (calm at rest, looping on hover, clean reset on leave) |
+| 19 | Sprawling horizontal row of clickable category pills across the X-axis | Compact, scalable Topic dropdown/popover (with item counts) + minimal quick toggles |
+| 20 | Giant cards crammed with entire paragraphs and rainbow tag pills at rest | Compact, title-first tactile tiles with crisp metadata |
+| 21 | Card expands in height on hover and shoves neighboring cards downward | Lock tile height and cross-fade resting meta ↔ brief 1-line hover summary inside the same fixed slot |
+| 22 | Instant "tap-and-go" snapping when filtering or sorting lists | Animated FLIP transitions: excluded items drop away, surviving items glide smoothly up, entering items rise in |
+| 23 | Clicking an item dumps a reading box awkwardly above the grid | Seamless in-context fullscreen reading view |
+| 24 | Dry center popup modal over blurred background for published articles | "Title as Main Character" fullscreen expansion with floating title, reconstructed page, animated paragraphs, and Back button |
+| 25 | Rushed animations that finish in a glimpse before the user notices them | Calm, unhurried easing (`~0.95s–1.1s` scroll reveals, `~0.8s` hero transitions) |
+| 26 | Off-screen sections already revealed before the user scrolls down | Strict `IntersectionObserver` thresholds (`threshold: 0.22`, inward bottom margin) so sections reveal only when scrolled into view |
+| 27 | Redundant filler paragraph under a self-explanatory closing CTA headline | Delete filler prose; let the strong headline stand cleanly |
+| 28 | Em-dash marketing filler padded onto the same line as a disclaimer | Keep disclaimers pure, short, and standalone (*"No credit card required"*) |
+| 29 | Faint, illegible disclaimer text buried below CTA buttons | Highlight disclaimers cleanly with crisp sans-serif contrast and subtle SVG check icons |
+| 30 | Stretching 2–4 short disclaimer/meta items left, middle, and right with `space-between` | Tightly group related short items inside a compact `width: fit-content` cluster aligned cleanly with their parent block |
+| 31 | Recycling the exact same 4-section layout skeleton across completely different businesses/products | Select or invent a domain-authentic page architecture (Tool-First, Editorial Publication, Story Chapters, Studio Index, etc.) while keeping taste guardrails |
+| 32 | Navbar and in-page anchor links instantly teleporting/jumping to a section | Smooth eased anchor scrolling with sticky-header clearance + brief subtle arrival highlight on the target section |
