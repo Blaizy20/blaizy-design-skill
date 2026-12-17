@@ -15,10 +15,10 @@ Follow this workflow whenever building or restyling frontend interfaces so the r
 
 ## Scope & Existing-Project Caution (Read First)
 
-**Installing this skill must NEVER trigger an unrequested full-project revamp.** Always match your level of intervention to what the user actually asked for:
+**Installing this skill must NEVER trigger an unrequested full-project revamp without the user's explicit consent.** Always match your level of intervention to what the user asked for:
 
 - **Existing Project — Targeted Edit or New Feature:** When modifying an existing app (adding a component, fixing a view, polishing a section), **preserve the project's existing layout structure, routes, CSS architecture, established brand colors, and typography**. Apply this skill *surgically* only to the area you are working on (clean micro-motion, zero slop, tabular numerals, crisp SVG icons, smooth states) without touching unrelated pages or rewriting the whole theme.
-- **Existing Project — Explicit Redesign:** Keep the project's core information architecture, routes, and working functionality intact while upgrading craft and removing slop. If a major color-palette or structural overhaul wasn't explicitly requested, confirm with the user before changing the whole shell.
+- **Existing Project — Explicit Redesign / Full Revamp (With User Consent):** If the user explicitly asks to revamp the whole project or approves applying the entire skill across their codebase, apply the full system freely (surface palettes, typography, heroes, components, and motion choreography) while keeping core working functionality and routes intact. When scope is ambiguous, ask for consent before overhauling untouched pages or established branding.
 - **Greenfield / From-Scratch Build:** Apply the full 4-phase workflow below freely (curated surface palettes, hero compositions, layout archetypes, and scroll choreography).
 
 ---
@@ -99,7 +99,7 @@ Before finishing any frontend build or redesign, inspect your code (and rendered
 4. **Focal Discipline & Visual Honesty:** Confirm no giant loud gradient CTA boxes, no uniform cloned 3-card/4-box grids, no empty voids in tall cards, layout-faithful skeletons matching loaded geometry, content-bound realistic upload/action progress with inline document previews, hover name tooltips on avatar stacks, and at most **one** color-inverted focal card/tier per cluster.
 5. **Interaction, Navigation & Motion Quality:** Confirm smooth guided anchor scrolling + arrival highlights, smooth open/close + slot-rolling dropdowns, tactile pop + stroke-draw checkboxes, local proximity feedback near inline/popover triggers (with zero popover transform jump), shared-element glide on command palettes & fullscreen readers, playful FLIP motion on filter grids & token chips, zero layout shift on card hover, unhurried scroll triggers, and full `prefers-reduced-motion` support.
 6. **Hero & Layout Originality:** On greenfield builds or explicit redesigns, confirm the opening hero and overall page/scroll architecture genuinely fit the product's domain (with living interactive canvases for product heroes, animated pinned scenes for sticky scrollytelling, and smooth framed polarity shifts when mixing light & dark bands) instead of recycling a rigid default template.
-7. **Existing-Project Scope Discipline:** On existing codebases, confirm zero unrequested full-site revamps, route deletions, framework rewrites, or theme overrides outside the user's requested scope.
+7. **Existing-Project Scope Discipline:** On existing codebases, confirm zero unrequested full-site revamps, route deletions, framework rewrites, or theme overrides occurred without explicit user consent.
 
 ---
 
