@@ -1,6 +1,19 @@
 # Motion & Interaction Patterns
 
-Animations should feel poised, physical, and unhurried — never frantic, bouncy, or distracting. Always include a `@media (prefers-reduced-motion: reduce)` fallback that disables transforms/transitions while keeping all content immediately visible.
+Animations should feel poised, physical, and unhurried — never frantic, arbitrary, or distracting. Always include a `@media (prefers-reduced-motion: reduce)` fallback that disables transforms/transitions while keeping all content immediately visible.
+
+---
+
+## 0. Motion Physics & Easing Palette
+
+Match the easing curve deliberately to the component's physical role:
+
+| Feel | Timing & Curve | Best Used For |
+| :--- | :------------- | :------------ |
+| **Linear** | Continuous / `linear` | Real-time progress fills, scroll-linked scrubbing, countdown drains — never for general UI entrance/exit |
+| **Snappy Crisp** | `200ms–240ms cubic-bezier(0.2, 0.8, 0.2, 1)` | Buttons, checkboxes, toggle switches, dropdown chevrons, quick state morphs |
+| **Poised Silk** | `520ms–950ms cubic-bezier(0.16, 1, 0.3, 1)` | Scroll reveals, drawers, fullscreen sheets, sidebar rail resize, calm layout settles |
+| **Playful Spring** | `420ms–580ms cubic-bezier(0.34, 1.4, 0.64, 1)` | Liquid-glass segmented/dock pills, flying multi-select token chips, tactile checkbox pops |
 
 ---
 
@@ -22,18 +35,22 @@ Keep off-screen sections cleanly hidden until the user actually scrolls to them,
 - Nav links and primary actions should respond with a crisp vertical lift rather than a flat color swap:
   - `transform: translateY(-2px)` over `240ms–280ms cubic-bezier(0.22, 1, 0.36, 1)`, with subtle tactile press (`scale(0.97)`) on `:active`.
   - Subtle background contrast + soft drop shadow (`0 6px 16px rgba(0, 0, 0, 0.28)` on dark, soft crisp elevation on light).
-  - Action icons respond smoothly on hover: directional arrows glide `translateX(3px)` and creation `+` icons rotate cleanly (`rotate(90deg) scale(1.08)` over `320ms`).
-- **Action Modals & Creation Dialogs:** Never let create/form dialogs pop abruptly in or out. Animate backdrop opacity (`~260ms`) together with a crisp subtle dialog lift + scale reveal (`translateY(16px) scale(0.95) → translateY(0) scale(1)` over `~320ms–340ms cubic-bezier(0.22, 1, 0.36, 1)`), reversing cleanly on close (`~220ms`).
+  - Action icons respond smoothly on hover: directional arrows glide `translateX(3px)` and creation `+` icons rotate cleanly (`rotate(90deg) scale(1.08)` over `320ms`), with an optional subtle micro-delight where every **3rd hover** spins `+` a crisp **`360deg`** (`540ms cubic-bezier(0.22, 1, 0.36, 1)`).
+- **Focused Cursor Spotlights (Card Hover):** Keep pointer-tracking card highlights tight, crisp, and restrained near the cursor (`~150px–175px` focused radius, slightly higher clarity right under the pointer with soft gentle damping rather than a huge washed-out halo chasing across the entire surface).
+- **Action Modals, Slide-Over Drawers & Popovers:** Never let overlays snap abruptly in or out. Animate modal backdrop opacity (`~260ms`) together with a crisp lift + scale reveal (`translateY(16px) scale(0.95) → 0 / 1` over `~320ms`), and slide right inspector drawers smoothly from `translateX(100%) → 0`. For centered anchored popovers (`left: 50%; transform: translateX(-50%)`), **preserve `translateX(-50%)` inside both open and close keyframes/states** so the popover never jumps horizontally during entry, and render button-action confirmations **locally right beside the clicked button**.
 
 ---
 
-## 3. Hover-Activated Looping Interactive Mini-Demos
+## 3. Hover-Activated Kinetic Product Mini-Demos (Never Lazy Row-Glows)
 
-For "How it works" or capability preview cards:
+For "How it works" or capability preview cards, **never cheat a demo by cycling a static border/background glow across text rows**—every card must perform a **real miniature product interaction** with physical motion and crisp state changes:
 - **At rest:** 100% calm and static (no perpetual background noise competing with reading).
-- **On `mouseenter`:** Add `.is-demo-active` to run a crisp, looping 3.5s–4.5s product demonstration (e.g., text highlight sweep → note pop-in → saved badge; incoming item filing into topics with count bump; live character-by-character typing with instant match highlight).
-- **Click interactivity:** Allow lightweight clicks inside demos (e.g., clicking a topic row files an item directly into it, or clicking replays the capture sequence).
-- **On `mouseleave`:** Immediately clear JS timers, remove `.is-demo-active`, and restore the calm static state cleanly.
+- **On `mouseenter`:** Add `.is-demo-active` and run a brisk, unmistakably alive 3–4 beat product sequence (`~600ms–780ms` per beat—never sluggish `1.2s+` dead pauses):
+  - *Review / Approval Workflow:* Start all step nodes cleanly neutral at rest; on hover run unhurried `~1.1s–1.25s` beats: left-to-right text highlighter bar sweeps across copy (`scaleX(0 → 1)`) → floating annotation card pops in with author chip → approval badge flips with a tactile box pop + SVG stroke-draw checkmark while advancing a **connected multi-node step progression bar** (`1 ━━ 2 ━━ 3`) where the **active step node visibly enlarges (`scale(1.24)` with soft ring)** as progress arrives on it and settles to a filled checkmark on completion (never an awkward detached loading line floating above labels).
+  - *Organization / Sorting Workflow:* Mini sort label slot-rolls (`Budget` → `Status` → `Name`) while miniature table rows **physically FLIP-slide vertically past each other** into their new order and an owner avatar fans out with its name pill.
+  - *Instant Share / Access Workflow:* Miniature tactile toggle switch physically flips ON → status indicator turns live → `Copy URL` button physically presses down (`scale(0.95)`), morphs clipboard → green checkmark, and pops a local `Link copied` pill right above the button.
+- **Click interactivity:** Allow direct clicks inside every mini-demo (e.g., clicking Approve/Sort/Toggle/Copy triggers the real micro-interaction immediately on demand).
+- **On `mouseleave`:** Immediately clear JS timers, remove `.is-demo-active`, and restore the calm static resting state cleanly.
 
 ---
 
@@ -72,4 +89,20 @@ When clicking a compact tile to read an article or detailed record:
   1. **Intercept & Measure:** Prevent default hash jump; calculate target Y offset minus sticky navbar clearance (e.g., `80px–88px`) and set `scroll-margin-top` on target sections.
   2. **Smooth Eased Glide:** Animate scroll over `520ms–950ms` proportional to travel distance using `easeInOutCubic` (falling back to instant jump when `prefers-reduced-motion` is enabled).
   3. **Subtle Arrival Highlight:** Once the scroll settles, apply a temporary `.is-arrived` class (`~1.3s`) to the section's header or focal panel that plays a brief, restrained accent halo/wash (`0% → 28% peak → 100% fade`) so the user's eye locks effortlessly onto the arrived section without clutter.
-- **Multi-Page Apps & Dashboards:** Keep sidebar/navbar buttons navigating to **dedicated pages or routed views** rather than collapsing the whole app into one scrolling page. Use a brief, calm content cross-fade / subtle upward settle (`~240ms–320ms`) when switching views.
+- **Multi-Page Apps & Dashboards:** Keep sidebar/navbar buttons navigating to **dedicated pages or routed views** rather than collapsing the whole app into one scrolling page. Pair sidebar selection with a **shared frosted liquid-glass pill (`position: absolute`) that glides smoothly up or down to the clicked item** (`~480ms–540ms cubic-bezier(0.28, 1.22, 0.56, 1)` with subtle mid-flight vertical softness), and animate the dedicated view canvas with an unhurried content cross-settle (`~440ms–500ms cubic-bezier(0.16, 1, 0.3, 1)`, `translateY(10px) → 0`) instead of an abrupt snap.
+
+---
+
+## 7. Tactile Micro-Controls (Checkboxes, Slot-Roll Dropdowns, Liquid Glass Pills & FLIP Chips)
+
+- **Pop + Stroke-Draw Checkboxes (Forms & Tables):** On toggle, pair a crisp box micro-pop (`scale(1) → scale(0.86) → scale(1.08) → scale(1)` over `~280ms`) with a deliberate SVG checkmark `stroke-dashoffset` draw (`~300ms`, delayed `~40ms` behind the fill) so checking feels genuinely physical rather than an instant binary swap.
+- **Smooth Open/Close + Slot-Machine Dropdowns:**
+  - Animate dropdown panels smoothly **both opening AND closing** (`opacity` + `translateY(-6px)` + `scale(0.97)` over `~200ms–220ms`) instead of snapping `hidden` on close.
+  - When selecting a new option, roll the displayed trigger label inside an `overflow: hidden` mask like a calm **slot machine**: selecting an item *lower* in the list slides the old label upward out while the new label rolls up from the bottom; selecting an item *higher* rolls downward from the top. Always clear any in-flight exiting label nodes before spawning the next value so rapid hover/click changes can never overlap stacked text.
+- **Liquid Glass Spring Pill (Segmented Tabs & Mobile Docks):** Glide the frosted translucent indicator pill (`backdrop-filter: blur(10px)` + soft inner rim specular highlight) using a gentle spring curve (`~420ms cubic-bezier(0.32, 1.25, 0.6, 1)`) with a brief subtle stretch mid-flight so tab changes feel fluid rather than mechanically straight.
+- **Playful FLIP Multi-Select Token Chips:** When clicking an available chip to add it (or clicking `×` to remove it back to the choices pool), capture the chip's `getBoundingClientRect()` first, move it into the target container, invert via `translate3d(dx, dy, 0) scale(0.92)`, and spring-glide it cleanly into its resting slot (`~380ms cubic-bezier(0.34, 1.35, 0.64, 1)`).
+- **Shared-Element Command Palette Glide (`Ctrl+K` / `⌘K`):** When launched by clicking an on-page search bar trigger:
+  1. Snapshot the trigger's exact `getBoundingClientRect()`.
+  2. Mount the centered Command Palette dialog and measure its resting `endRect`.
+  3. Invert the palette box via `translate3d(dx, dy, 0) scale(startW / endW, startH / endH)` so it begins pixel-aligned right on top of the clicked search bar, then glide smoothly (`~380ms cubic-bezier(0.22, 1, 0.36, 1)`) to center while the backdrop fades gently in and the command list unfolds underneath.
+  4. On close, glide smoothly back toward the originating trigger whenever it remains visible in the viewport.

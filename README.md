@@ -11,16 +11,17 @@ Built through iterative live redesign critiques rather than abstract style promp
 The skill runs as a 4-phase workflow whenever an agent designs, builds, or restyles a web interface:
 
 1. **Mandatory Pre-Code Art Direction Brief** — Forces concrete decisions *before* writing HTML, CSS, or JSX: an original layout archetype suited to the domain, purposeful alignment, bespoke brand wordmark, strict color budget, human typography pairing, plain-English copy voice, and motion plan.
-2. **Hard Anti-Slop Banlist (32 Rules)** — Eliminates recognizable AI tells including UI emojis, decorative eyebrow pills, colored `border-left` accent stripes, giant neon gradient CTA boxes, cold monospace UI labels, uniform cloned card rows, sprawling X-axis filter pills, dry reading popups, inline em-dash disclaimer filler, stretched `space-between` sprawl, instant anchor teleports, and recycled page wireframes.
+2. **Hard Anti-Slop Banlist (41 Rules)** — Eliminates recognizable AI tells including UI emojis, decorative eyebrow pills, colored `border-left` accent stripes, loud neon gradient sheen buttons, giant gradient CTA boxes, cold monospace UI labels, unaligned proportional table numerals, mismatched skeleton shapes, blind fake progress sweeps, bare filename-only uploads, distant corner toasts for inline actions, teleporting search bars/chips, static snapping sidebar highlights, lazy row-glowing capability "demos", uniform cloned card rows, sprawling X-axis filter pills, dry reading popups, inline em-dash disclaimer filler, stretched `space-between` sprawl, instant anchor teleports, and recycled page wireframes.
 3. **Craft, Component & Motion Standards** — Encodes concrete patterns for:
    - **Layout originality** across 5 distinct structural archetypes (*Tool-First Workbench*, *Editorial Publication*, *Visual Story Chapters*, *Portfolio / Archive Index*, and *Asymmetric Product Showcase*).
-   - **Single color-inverted focal card** per trust/metric cluster paired with realistic interactive SVG charts.
-   - **Hover-activated looping mini-demos** (calm and static at rest, animated on hover, cleanly reset on leave).
-   - **Scalable dropdown filters** with **FLIP animated grid reordering** (exiting cards drop away, surviving cards glide smoothly up).
+   - **High-craft buttons, controls & navigation** — approved hover personalities (including 3rd-hover `360°` creation icon delight), fixed-width morphing states, realistic content-bound progress + inline upload previews, grouped collapsible left sidebars, liquid glass segmented tabs & mobile docks, slot-machine rolling dropdowns, tactile pop + stroke-draw checkboxes, tabular-aligned data tables, and tooltipped fan-out avatar stacks.
+   - **Single color-inverted focal card** per trust/metric cluster or pricing pair alongside realistic interactive SVG charts.
+   - **Hover-activated kinetic mini-demos** (calm at rest; real physical sweep/comment/stamp, FLIP row reordering, and toggle/copy morph workflows on hover—never lazy row glows).
+   - **Scalable dropdown filters** with **FLIP animated grid reordering** and **playful FLIP multi-select token chip flight**.
    - **Zero-layout-shift fixed-height tiles** that swap resting metadata for concise hover previews without shoving sibling cards.
-   - **"Title as Main Character" fullscreen reading transitions** where the clicked title floats cleanly into the editorial headline while paragraphs unfold calmly behind it.
-   - **Guided anchor scrolling** with sticky-header clearance and subtle section arrival highlights.
-   - **Tightly grouped standalone disclaimers** that respect spatial proximity.
+   - **Shared-element transitions** — floating clicked search bars smoothly into centered Command Palettes (`Ctrl+K`), and floating article titles ("Title as Main Character") into fullscreen editorial reading views.
+   - **Guided anchor scrolling** with sticky-header clearance, subtle section arrival highlights, and **local proximity feedback** right beside inline triggers.
+   - **Tightly grouped standalone disclaimers** and **format-example input placeholders** that respect human usability.
 4. **Pre-Delivery Anti-Slop Audit** — A pass/fail checklist run before completing any frontend task.
 
 ---
@@ -68,9 +69,9 @@ blaizy-design-skill/
 ├── README.md
 ├── SKILL.md                          # Core 4-phase workflow, banlist, and audit rubric
 └── references/
-    ├── anti-patterns.md              # Complete 32-rule "AI Slop Tell -> Crafted Replacement" matrix
-    ├── component-recipes.md          # 5 layout archetypes + modular component specs
-    └── motion-patterns.md            # Scroll reveals, FLIP filters, hover demos, anchor glide & fullscreen reader
+    ├── anti-patterns.md              # Complete 41-rule "AI Slop Tell -> Crafted Replacement" matrix
+    ├── component-recipes.md          # 5 layout archetypes + complete modular component recipes
+    └── motion-patterns.md            # Easing physics, micro-controls, FLIP, shared-element & scroll choreography
 ```
 
 ---

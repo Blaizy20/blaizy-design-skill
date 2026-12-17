@@ -74,3 +74,45 @@ Use these recipes selectively wherever a project includes that component type �
   - **Left block:** Strong standalone headline (no redundant filler paragraph!) + directly beneath it a compact **`width: fit-content`** disclaimer bar holding 2–3 pure, standalone statements separated by subtle vertical hairlines (e.g., `No credit card required | Plain Markdown export | Works offline anytime`).
   - **Right block:** High-contrast primary CTA button.
 - **Avoid:** Stretching 3 short disclaimer items across the full width with `justify-content: space-between`, or padding disclaimers with inline em-dash fluff.
+
+---
+
+## 6. Approved Button Personalities & Lifecycle States
+- **Approved Hover Personalities:**
+  - *Classic Lift + Arrow Glide:* Solid accent primary, subtle `2px` lift, soft shadow, trailing arrow glides `+3px`, crisp `scale(0.97)` press settle.
+  - *Directional Ink Sweep:* Outlined secondary button whose solid ink fill sweeps smoothly left-to-right on hover.
+  - *Tactile Keycap Press:* Physical bottom edge shadow (`0 3px 0`) that depresses smoothly downward on `:active`.
+  - *Rotating `+` Creation:* Solid ink button whose `+` icon rotates cleanly `90deg` on hover — with an optional subtle **`360deg` spin micro-delight on every 3rd hover**.
+  - *Editorial Text-Roll Swap:* Pill or calm framed button whose label rolls smoothly upward inside a clipped mask on hover.
+  - **Banned:** Purple-to-cyan gradient buttons with neon outer glow, excessive `-4px` float, or glossy diagonal sheen streaks.
+- **Inline Lifecycle States:**
+  - *Morphing Save → Spinner → Check* and *Zero-Jitter Copy Morph*: Lock `min-width` so button dimensions never twitch during state swaps.
+  - *Two-Step Inline Delete Confirm:* First click arms destructive confirmation + inline `Cancel` right in place—no heavy modal interruption.
+  - *Content-Bound Progress Fill:* Fill internally based on **real upload/transfer bytes or chunked progress** (`progress` events), pausing honestly while payloads finish rather than faking a flat sweep.
+
+---
+
+## 7. Grouped Left Sidebars, Liquid Glass Controls & Wayfinding
+- **Collapsible Left Sidebar Rail:**
+  - When a sidebar holds `5+` destinations, **divide links into clearly labeled subsections** (e.g., *Workspace*, *Operations*, *System*) with deliberate vertical spacing between groups so related tools visibly belong together.
+  - Drive the active item highlight with a shared **frosted liquid-glass selection pill** (`position: absolute` behind the links) that **glides smoothly up or down** to the selected link (`~480ms–540ms` soft spring, seamlessly crossing subsection gaps) paired with an unhurried `440ms–500ms` content cross-settle—never an abrupt instant background swap.
+  - Collapse smoothly to an icon-only rail (`~60px`), converting subsection headers into quiet hairline dividers and revealing delayed hover tooltips for icon labels.
+- **Segmented Tabs & Mobile Bottom Docks (Liquid Glass Selection):**
+  - Upgrade sliding active pills in segmented tabs and 4-item mobile bottom docks with a subtle **liquid glass** surface: translucent frosted fill (`backdrop-filter: blur(10px) saturate(140%)`), delicate specular top/inner border highlight (`inset 0 1px 0 rgba(255,255,255,0.45)`), and soft ambient depth gliding on a gentle spring curve.
+- **Top Navbar & Pagination:**
+  - Anchor top nav links left with a gliding active underline; give numeric pagination a calm, gliding or subtle fade transition between active pages (never an abrupt harsh flash/glow).
+
+---
+
+## 8. Forms, Upload Previews, Tables, Skeletons & Supporting Chrome
+- **Input Validation:** Put a concrete format example directly inside the `placeholder` (e.g., `name@studio.com`), leaving error messages short and direct (*"Enter a valid email address"*) paired with a subtle horizontal micro-shake.
+- **File Upload Dropzones:** Show **realistic content-bound upload progress** followed by an **actual visual preview of the document/image** (rendered thumbnail, PDF page preview card with visible content, or file preview strip) so the user can visually confirm they picked the right document rather than trusting a bare filename.
+- **Layout-Faithful Skeletons:** Structure every skeleton block (`avatar/icon`, headline bar, body line count and widths) to match the exact geometry of the real loaded content 1:1.
+- **Data Tables & Status Indicators:**
+  - Animate row selection checkboxes (crisp box pop + SVG stroke-draw).
+  - Render numeric/currency columns using a **true tabular-numeral (`tnum`) font** with consistent font size, weight, and right alignment so equal-digit numbers (`$24,000`, `$14,500`, `$31,500`) share identical character widths and align down to the pixel. *(Note: fonts like DM Sans lack OpenType `tnum` tables—pair numeric cells with a `tnum`-capable sans like Inter or system-ui.)*
+  - Use calm tonal status dots + crisp text instead of loud neon rainbow pills.
+- **Hover Fan-Out Avatar Stacks:** Gently fan overlapping avatars apart on hover and **always display a crisp floating full-name tooltip directly above the hovered avatar** so duplicate or unfamiliar initials (`DB`) are instantly identifiable.
+- **Inline Popovers, Empty States, Alerts & Footers:**
+  - Center anchored popovers cleanly without transform-override jumps, and show action feedback (e.g. *"Copied"*) **right beside or on the triggering button** instead of forcing the user to look at a distant bottom-corner toast.
+  - Keep empty states calm and architectural (minimal SVG icon + plain copy + one action), inline alerts framed with full subtle `1px` borders (zero thick left stripes), and pricing pairs anchored by a **single color-inverted focal tier**.
