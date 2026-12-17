@@ -116,3 +116,29 @@ Use these recipes selectively wherever a project includes that component type �
 - **Inline Popovers, Empty States, Alerts & Footers:**
   - Center anchored popovers cleanly without transform-override jumps, and show action feedback (e.g. *"Copied"*) **right beside or on the triggering button** instead of forcing the user to look at a distant bottom-corner toast.
   - Keep empty states calm and architectural (minimal SVG icon + plain copy + one action), inline alerts framed with full subtle `1px` borders (zero thick left stripes), and pricing pairs anchored by a **single color-inverted focal tier**.
+
+---
+
+## 9. Approved Surface Systems & Material Depth Vocabulary
+- **Curated Surface Palettes (Pick One per Product):**
+  - *Warm Architectural Paper (Light):* `#f5f4f0` stone canvas, `#ffffff` elevated cards, `#dfddd4` hairlines, `#141816` ink, `#165b46` deep pine accent.
+  - *Crisp Swiss Studio (Light):* `#f7f8fa` cool alabaster canvas, `#ffffff` surfaces, `#e1e5ed` sharp borders, `#10131a` ink, `#1d4ed8` focused cobalt accent.
+  - *Archival Cream & Terracotta (Light):* `#fbf8f2` cream canvas, `#f2ece0` recessed surfaces, `#1c1917` warm espresso ink, `#b54524` terracotta focal accent.
+  - *Warm Obsidian & Brass (Dark):* `#0f0f0d` warm charcoal canvas (zero blue/navy tint), `#181714` raised card, `#2c2a24` quiet border, `#f3efe6` warm bone ink, `#d9b677` muted brass accent, subtle `inset 0 1px 0 rgba(255,255,255,0.05)` top light catch.
+  - **Banned Dark Modes:** Do not use cool blue-slate / navy-graphite (`#0d1016`, `#0f172a`, `#070812`) with indigo/periwinkle or neon purple-cyan accents.
+- **Approved Material Depth Treatments:**
+  - *Pure Hairline Architectural:* Zero drop shadows; hierarchy built purely from `1px` crisp borders and 3-step luminance contrast.
+  - *Soft Tactile Elevation:* Dual-layer whisper-soft ambient shadows + subtle `1px` top inner highlight lifting cards softly off paper.
+  - *Frosted Liquid Glass:* Real `backdrop-filter: blur(14px–16px) saturate(160%)` + crisp specular rim reserved strictly for floating controls, active pills, navbars, and overlays over real depth.
+  - *Paper Grain + Recessed Wells:* Ultra-subtle inline SVG grain (`opacity: 0.03–0.05`) paired with softly inset trays housing raised tactile pills.
+
+---
+
+## 10. Six Distinct Non-Template Hero Compositions
+Pick a hero structure authentically matched to the product rather than repeating one default split:
+1. **Editorial Magazine Spread:** Masthead hairline header (with issue/date), oversized expressive serif headline (with italic accent word), and a framed architectural art/photo spread with clean figure caption on the right.
+2. **Kinetic Swiss Poster Grid:** Visible architectural grid cells (`headline | interactive 01–03 index | live spec readout | action cell`) where hovering/clicking index rows glides a clean highlight pill and updates the spec readout smoothly.
+3. **Living Product-First Canvas:** Compact confident headline + CTA above a framed live interactive app viewport right above the fold — featuring **gliding liquid-glass mini tabs, staggered animated row reveals, clickable checkmarks, and a live progress/counter card** (never a dead static screenshot).
+4. **Atmospheric Framed Visual Opener:** Rounded full-bleed framed visual stage with a calm natural scrim, editorial headline anchored bottom-left, and crisp contrasting CTA anchored bottom-right (ideal for physical products, hospitality, audio, food/drink).
+5. **Intentional Centered Manifesto:** Reserved exclusively for focused single-thesis products or manifestos — generous vertical whitespace, calm balanced serif statement, one poised CTA, and a compact pill/grounding bar underneath.
+6. **Multi-Plane Layered Depth Hero:** Three independent visual planes (subtle architectural background grid, midground typography, frosted foreground metric card) responding gently to cursor movement or scroll parallax with zero dizzying 3D tilt.

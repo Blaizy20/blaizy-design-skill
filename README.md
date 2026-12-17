@@ -8,12 +8,14 @@ Built through iterative live redesign critiques rather than abstract style promp
 
 ## What It Enforces
 
-The skill runs as a 4-phase workflow whenever an agent designs, builds, or restyles a web interface:
+The skill is **existing-project safe** — it applies craft surgically on targeted edits in existing repos (preserving your layout, routes, brand palette, and framework without triggering unrequested full-site revamps) and runs its full 4-phase workflow on greenfield builds or explicit redesigns:
 
 1. **Mandatory Pre-Code Art Direction Brief** — Forces concrete decisions *before* writing HTML, CSS, or JSX: an original layout archetype suited to the domain, purposeful alignment, bespoke brand wordmark, strict color budget, human typography pairing, plain-English copy voice, and motion plan.
-2. **Hard Anti-Slop Banlist (41 Rules)** — Eliminates recognizable AI tells including UI emojis, decorative eyebrow pills, colored `border-left` accent stripes, loud neon gradient sheen buttons, giant gradient CTA boxes, cold monospace UI labels, unaligned proportional table numerals, mismatched skeleton shapes, blind fake progress sweeps, bare filename-only uploads, distant corner toasts for inline actions, teleporting search bars/chips, static snapping sidebar highlights, lazy row-glowing capability "demos", uniform cloned card rows, sprawling X-axis filter pills, dry reading popups, inline em-dash disclaimer filler, stretched `space-between` sprawl, instant anchor teleports, and recycled page wireframes.
-3. **Craft, Component & Motion Standards** — Encodes concrete patterns for:
-   - **Layout originality** across 5 distinct structural archetypes (*Tool-First Workbench*, *Editorial Publication*, *Visual Story Chapters*, *Portfolio / Archive Index*, and *Asymmetric Product Showcase*).
+2. **Hard Anti-Slop Banlist (45 Rules)** — Eliminates recognizable AI tells including UI emojis, decorative eyebrow pills, colored `border-left` accent stripes, loud neon gradient sheen buttons, cool blue-slate / indigo dark modes, static dead product hero mockups, abrupt hard-cut dark stripes, giant gradient CTA boxes, cold monospace UI labels, unaligned proportional table numerals, mismatched skeleton shapes, blind fake progress sweeps, bare filename-only uploads, distant corner toasts for inline actions, teleporting search bars/chips, static snapping sidebar highlights, lazy row-glowing capability "demos", uniform cloned card rows, sprawling X-axis filter pills, dry reading popups, inline em-dash disclaimer filler, stretched `space-between` sprawl, instant anchor teleports, and recycled page wireframes.
+3. **Craft, Surface, Hero & Motion Standards** — Encodes concrete patterns for:
+   - **Curated light & warm-obsidian surface systems + 4 material depth treatments** (*Warm Architectural Paper*, *Crisp Swiss Studio*, *Archival Cream*, and *Warm Obsidian & Brass* dark mode — banning cool blue-slate/indigo dark modes; paired with Pure Hairline, Soft Elevation, Frosted Liquid Glass over depth, and Paper Grain + Recessed Wells).
+   - **6 distinct non-template hero compositions & 5 page archetypes** (*Editorial Magazine Spread*, *Kinetic Swiss Poster Grid*, *Living Product-First Canvas*, *Atmospheric Framed Visual Opener*, *Intentional Centered Manifesto*, and *Multi-Plane Layered Depth Hero*).
+   - **Scroll-driven storytelling choreography** — sticky split scrollytelling with real animated pinned scenes & active-enlarging steppers, scroll-linked reading progress hairlines, smooth scroll-driven Light → Warm Obsidian → Light polarity shifts, and horizontal snap showcase strips.
    - **High-craft buttons, controls & navigation** — approved hover personalities (including 3rd-hover `360°` creation icon delight), fixed-width morphing states, realistic content-bound progress + inline upload previews, grouped collapsible left sidebars, liquid glass segmented tabs & mobile docks, slot-machine rolling dropdowns, tactile pop + stroke-draw checkboxes, tabular-aligned data tables, and tooltipped fan-out avatar stacks.
    - **Single color-inverted focal card** per trust/metric cluster or pricing pair alongside realistic interactive SVG charts.
    - **Hover-activated kinetic mini-demos** (calm at rest; real physical sweep/comment/stamp, FLIP row reordering, and toggle/copy morph workflows on hover—never lazy row glows).
@@ -69,9 +71,9 @@ blaizy-design-skill/
 ├── README.md
 ├── SKILL.md                          # Core 4-phase workflow, banlist, and audit rubric
 └── references/
-    ├── anti-patterns.md              # Complete 41-rule "AI Slop Tell -> Crafted Replacement" matrix
-    ├── component-recipes.md          # 5 layout archetypes + complete modular component recipes
-    └── motion-patterns.md            # Easing physics, micro-controls, FLIP, shared-element & scroll choreography
+    ├── anti-patterns.md              # Complete 45-rule "AI Slop Tell -> Crafted Replacement" matrix
+    ├── component-recipes.md          # 5 archetypes, 6 heroes, surface/material systems & component recipes
+    └── motion-patterns.md            # Easing physics, micro-controls, FLIP, shared-element & scroll storytelling
 ```
 
 ---

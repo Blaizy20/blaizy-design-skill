@@ -106,3 +106,13 @@ When clicking a compact tile to read an article or detailed record:
   2. Mount the centered Command Palette dialog and measure its resting `endRect`.
   3. Invert the palette box via `translate3d(dx, dy, 0) scale(startW / endW, startH / endH)` so it begins pixel-aligned right on top of the clicked search bar, then glide smoothly (`~380ms cubic-bezier(0.22, 1, 0.36, 1)`) to center while the backdrop fades gently in and the command list unfolds underneath.
   4. On close, glide smoothly back toward the originating trigger whenever it remains visible in the viewport.
+
+---
+
+## 8. Hero Depth, Scroll-Driven Storytelling & Polarity Transitions
+
+- **Multi-Plane Layered Hero Parallax:** Separate background architectural layer (`-10px`), midground copy (`+4px`), and frosted foreground card (`+18px`) via lightweight GPU `translate3d` driven by normalized pointer position or scroll progress (`transition: transform 0.2s ease-out`), resetting smoothly to `0` on leave and disabled under `prefers-reduced-motion`.
+- **Sticky Split Scrollytelling:** Pin a calm right-hand visual frame (`position: sticky`) beside scrolling narrative chapters. Drive a **connected 3-node active-enlarging step bar** (`1 ━━ 2 ━━ 3`) and cross-morph between **genuine animated miniature product scenes** (ink highlight sweeps, staggered fanning cluster columns, live status badges) as each chapter crosses center viewport — never swap bare text blurbs.
+- **Scroll-Linked Progress Hairline + One-Way Reading Reveals:** Render a razor-thin `2px–3px` top reading progress line scaled linearly (`scaleX(scrollRatio)`) paired with calm `~0.78s–0.98s` one-way paragraph & pull-quote reveals that lock permanently visible once read.
+- **Smooth Surface Polarity Shift (Light → Warm Obsidian → Light):** Instead of slapping an abrupt hard-edge dark stripe between light sections, smoothly transition the surrounding canvas background (`~580ms cubic-bezier(0.16, 1, 0.3, 1)`) from Warm Paper (`#f5f4f0`) into Warm Obsidian (`#10100e`) as an **inset rounded dark showcase frame** scales gently from `0.96 → 1` into center view, then smoothly return to light below.
+- **Horizontal Snap Showcase Strip:** Use `scroll-snap-type: x mandatory` cards with hidden scrollbars, crisp `← / →` controls, and spring-morphing active dot pills (`8px → 24px`) to vary vertical scroll rhythm cleanly.
