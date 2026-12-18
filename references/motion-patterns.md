@@ -116,3 +116,22 @@ When clicking a compact tile to read an article or detailed record:
 - **Scroll-Linked Progress Hairline + One-Way Reading Reveals:** Render a razor-thin `2px–3px` top reading progress line scaled linearly (`scaleX(scrollRatio)`) paired with calm `~0.78s–0.98s` one-way paragraph & pull-quote reveals that lock permanently visible once read.
 - **Smooth Surface Polarity Shift (Light → Warm Obsidian → Light):** Instead of slapping an abrupt hard-edge dark stripe between light sections, smoothly transition the surrounding canvas background (`~580ms cubic-bezier(0.16, 1, 0.3, 1)`) from Warm Paper (`#f5f4f0`) into Warm Obsidian (`#10100e`) as an **inset rounded dark showcase frame** scales gently from `0.96 → 1` into center view, then smoothly return to light below.
 - **Horizontal Snap Showcase Strip:** Use `scroll-snap-type: x mandatory` cards with hidden scrollbars, crisp `← / →` controls, and spring-morphing active dot pills (`8px → 24px`) to vary vertical scroll rhythm cleanly.
+
+---
+
+## 9. Kinetic Action Buttons, Two-Beat Before → After Transitions & AI/Media Motion
+
+- **Alive Kinetic Action Buttons (No Static Text Swaps or Clipped Flex Labels):**
+  - Protect every action button with `flex-shrink: 0` (and `flex: 1; min-width: 0` on adjacent inputs) so labels and icons never clip inside flex rows.
+  - Give primary and secondary action buttons purposeful tactile life: a restrained directional sweep wash (`::before`, `380ms cubic-bezier(0.22, 1, 0.36, 1)` — never neon sheen), spring press (`scale(0.965)`), hover icon micro-motion (`→` glides `+3.5px`, `←` pulls `-3.5px`, replay/undo rotates `-165deg`, edit/copy/trash tilts `-12deg`), and an **animated SVG stroke-draw checkmark + spring pop (`scale(0.95 → 1.035 → 1)`)** when completing save, reserve, copy, or sign-in actions.
+- **Two-Beat Before → After State Transitions (Never "Blink-and-It-Happened" Swaps):**
+  - Whenever an action replaces a container's "Before" state with an "After" confirmation or result view (e.g., deleting a workspace in a Danger Zone, archiving a record, submitting a form, finishing an onboarding step, or clicking Restore/Undo), **never swap the DOM instantaneously in a single frame**:
+    1. **Departing Exit Beat (`~220ms–240ms`):** Smoothly fade and gently compress the outgoing "Before" card (`opacity: 0; transform: scale(0.97) translateY(-6px)`).
+    2. **Arriving Enter Beat (`~380ms–420ms`):** Mount the "After" card with a poised upward settle (`opacity: 0 → 1; transform: translateY(10px) scale(0.975) → 0 / 1`), spring-popped status icon (`stroke-dashoffset` draw, `+80ms` delay), and staggered headline/action reveal (`+60ms` / `+140ms`).
+    3. **Symmetric Reverse:** Animate Undo / Restore transitions with the same graceful two-beat exit → enter rhythm.
+- **Fluid Word-Reveal AI Streaming & Quiet Thinking Shimmer:**
+  - Reveal streamed tokens gently (`translateY(3px) → 0; opacity: 0 → 1` over `220ms`), inserting **explicit text-node spaces between word spans** so `inline-block` elements never collapse inter-word spacing mid-stream, and drop inline citations (`[1]`, `[2]`) live in place to prevent any end-of-stream text flash.
+  - Animate quiet thinking traces using a subtle monochrome `background-clip: text` luminance wave while stepping sequentially down a vertical connecting rail into stroke-draw checkmarks.
+- **Directional Lightboxes & Hover-Pausable Product Showcases:**
+  - When paging inside a media lightbox (`←` / `→` / dot pills), animate plates directionally (`plateSwapNext` / `plateSwapPrev`, `±22px` over `380ms`) paired with spring-expanding dot indicators (`8px → 24px`).
+  - For auto-cycling product showcase carousels (such as the right panel of a 50/50 split sign-in screen), animate linear progress bars (`4s–5s` per slide) that automatically pause (`animation-play-state: paused`) on `:hover` and respond immediately when a user clicks any slide bar.

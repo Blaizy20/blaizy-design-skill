@@ -142,3 +142,36 @@ Pick a hero structure authentically matched to the product rather than repeating
 4. **Atmospheric Framed Visual Opener:** Rounded full-bleed framed visual stage with a calm natural scrim, editorial headline anchored bottom-left, and crisp contrasting CTA anchored bottom-right (ideal for physical products, hospitality, audio, food/drink).
 5. **Intentional Centered Manifesto:** Reserved exclusively for focused single-thesis products or manifestos — generous vertical whitespace, calm balanced serif statement, one poised CTA, and a compact pill/grounding bar underneath.
 6. **Multi-Plane Layered Depth Hero:** Three independent visual planes (subtle architectural background grid, midground typography, frosted foreground metric card) responding gently to cursor movement or scroll parallax with zero dizzying 3D tilt.
+
+---
+
+## 11. Mobile Ergonomics & Touch Patterns
+- **Frosted Liquid-Glass Mobile Menu Drawer:** Pair an animated 2-line → `×` hamburger button with a floating rounded translucent drawer (`backdrop-filter: blur(22px) saturate(190%)`, crisp top/side specular rim) positioned over real color/tonal depth so the frosted blur is genuinely visible. Stagger menu link reveals and glide a frosted glass selection pill smoothly between active/hovered links.
+- **Tactile Bottom Action Sheet:** Replace awkward top-corner mobile dropdowns with a rounded thumb-reachable bottom sheet featuring a subtle grab handle, grouped action rows, and a hairline-separated destructive row. Tapping an action flashes immediate row confirmation (`~150ms`), closes smoothly, pulses the affected item card, and slides in a prominent confirmation banner (including an **Undo** action for destructive operations like Archive).
+- **Responsive Table-to-Card Collapse:** On narrow viewports (`≤ 640px` / `375px`), collapse dense multi-column tables cleanly into breathable stacked cards with zero horizontal scrolling, pairing title + right-aligned `tnum` value on top and calm dot status + date beneath a thin hairline.
+- **Thumb-Zone Sticky Mobile Action Bar:** Anchor key pricing and primary CTA buttons inside a floating frosted liquid-glass bottom bar reachable by thumb. Elevate the bar subtly as the user scrolls past hero media, animate bookmark toggles with spring fill, and morph the CTA through spinner → animated SVG stroke-draw checkmark while updating any live availability count.
+
+---
+
+## 12. Auth & Onboarding Flows
+- **Balanced 50/50 Split Editorial Sign-In:** Divide desktop split auth screens into an even **`1fr 1fr`** balance (never let the login column dwarf the companion pane). Place concrete format placeholders (`name@studio.com`), a show/hide password toggle, gentle horizontal error shakes, and kinetic `Sign in →` buttons on the left; use the right Warm Obsidian panel for an **informative, product-relevant live moving gallery** (e.g., 3 auto-cycling miniature product views with clickable progress bars that pause smoothly on hover — never a static filler quote).
+- **Calm Password Strength & Live Criteria:** Combine a 4-segment smooth strength bar (`Too short → Fair → Good → Strong`) with live criteria rows whose circles draw animated SVG checkmarks the instant each requirement passes.
+- **Multi-Step Onboarding Wizard (Zero-Overlap Stepper):** Use a connected `1 ━━ 2 ━━ 3` stepper where the active circle visibly enlarges (`scale(1.24)`), completed steps swap smoothly to SVG stroke-draw checkmarks, and **every step circle uses a 100% opaque surface fill plus a solid surface halo (`box-shadow: 0 0 0 5px var(--surface)`)** so the connecting rail line never overlaps or bleeds through the numbers.
+
+---
+
+## 13. Settings, Inline Edit & Restrained Danger Zone
+- **Categorized Settings + Slide-Up Unsaved Changes Bar:** Drive left category navigation with a gliding frosted liquid-glass active pill and subtle dirty indicator dots on modified tabs. Editing any input, select, or toggle smoothly slides up a frosted bottom `Unsaved changes` bar with kinetic `Discard` (undo icon) and `Save changes` (spinner → stroke-draw check + brief confirmation flash before gliding cleanly away).
+- **Inline Click-to-Edit Fields:** Always show a **fixed, visible pen icon affordance at rest** on every inline-editable row so editability is immediately obvious without requiring hover; brighten and tilt the pen gently on hover, open an inline input + `Save`/`Cancel` (`Enter`/`Esc`) smoothly, and show a brief inline `Saved ✓` confirmation pill right beside the updated row.
+- **Restrained Danger Zone:** Frame destructive settings with a clean full `1px` muted red-tinted perimeter border (never a sloppy thick colored left stripe). Pair a `flex: 1; min-width: 0` type-to-confirm input with a `flex-shrink: 0` destructive button that smoothly transitions from locked → armed trash icon with a spring pop once the confirmation string matches, followed by a **two-beat exit → enter state transition** into the post-action confirmation card.
+
+---
+
+## 14. Anti-Slop AI / Chat UI & Media Framing
+- **Editorial Chat Thread & Live Streaming:** Keep user messages restrained and assistant replies clean and typographic. Stream words smoothly with subtle fade-lift animation while inserting **explicit text-node spaces** between spans (never letting `inline-block` collapse spaces!) and reveal interactive inline numbered citations (`[1]`, `[2]`) live in place with jump-free centered source popovers and hover-visible kinetic `Copy` / `Regenerate` actions.
+- **Calm Thinking / Working Trace (Ban AI Slop Badges):** Present reasoning inside a quiet collapsible hairline disclosure row with a gentle dot pulse, subtle monochrome text-luminance shimmer while working, live elapsed seconds, and a vertical connecting rail ticking steps into stroke-draw checkmarks. Never ship bouncing `✨ 🤖` rainbow neon pills.
+- **Tactile Prompt Composer Bar:** Combine an auto-growing textarea, spring-popping removable file chips, an anti-overlap slot-rolling mode selector (`Fast / Balanced / Deep`), subtle sweeping progress hairline during generation, and a tactile `Send ↔ Stop` circular morph button.
+- **Media Gallery, Lightbox, Drag Compare & Scrim Cards:**
+  - *Fixed-Frame Hover Zoom + Lightbox:* Lock gallery thumbnails to uniform ratios (`4:3`) with bounded interior zoom + subtle light glint on hover (zero neighbor shift); open a centered modal lightbox with **directional slide transitions** (`←` / `→` / `Esc`), animated icon controls, and expanding plate dots.
+  - *Interactive Before / After Drag Slider:* Use `setPointerCapture` pointer dragging + `ArrowLeft`/`ArrowRight` keyboard accessibility + `clip-path` scrubbing for smooth 60fps comparisons.
+  - *Aspect-Ratio Media Card Discipline:* Lock editorial visual cards (`16:9` / `4:3` / `1:1`) and ensure white overlay text stays legible via a **smooth bottom dark gradient scrim** (`linear-gradient(to top, rgba(15,15,13,0.84) 0%, rgba(15,15,13,0.36) 44%, transparent 100%)`) — never slap harsh opaque solid-black text boxes over visuals.
