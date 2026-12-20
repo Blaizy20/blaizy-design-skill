@@ -1,5 +1,5 @@
 /* ==========================================================================
-   blaizy-design-skill (v1.5) · Drop-In Starter Tokens & Motion Primitives
+   blaizy-design-skill (v1.5.1) · Drop-In Starter Tokens & Motion Primitives
    Copy or import the palette block that matches your product domain, plus
    the kinetic button, two-beat transition, stepper, and scrollbar rules.
    Note: Never override an existing project's established palette without
@@ -288,6 +288,43 @@ html {
 @keyframes gpayRipple {
   0% { transform: scale(0.7); opacity: 0.65; }
   100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   7. Mechanical Water-Meter Digits, Smooth List Collapse & Empty-State Emblem
+   -------------------------------------------------------------------------- */
+
+.meter-digit {
+  display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+}
+.meter-reel {
+  display: flex; flex-direction: column;
+  transition: transform 0.62s var(--ease-silk);
+  will-change: transform;
+}
+.meter-reel.is-fast { transition-duration: 0.28s; }
+.meter-reel > span { display: block; height: 1.15em; line-height: 1.15em; text-align: center; }
+.meter-sep { display: inline-block; height: 1.15em; line-height: 1.15em; }
+
+.list-item-collapse {
+  overflow: hidden;
+  transition: opacity 0.24s ease, transform 0.28s var(--ease-silk), height 0.32s var(--ease-silk),
+              padding-top 0.32s var(--ease-silk), padding-bottom 0.32s var(--ease-silk),
+              margin-bottom 0.32s var(--ease-silk), border-color 0.22s ease;
+}
+.list-item-collapse.is-removing {
+  opacity: 0; transform: translateX(24px);
+  padding-top: 0 !important; padding-bottom: 0 !important;
+  border-top-width: 0; border-bottom-width: 0;
+  border-color: transparent; pointer-events: none;
+}
+
+.empty-emblem {
+  width: 48px; height: 48px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--border); color: var(--accent); display: grid; place-items: center;
+  box-shadow: 0 8px 20px -10px rgba(20, 24, 22, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
