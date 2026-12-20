@@ -201,3 +201,40 @@ Pick a hero structure authentically matched to the product rather than repeating
 - **Checkout Promo Validation + Google Pay-Style Confirmation → Two-Beat Receipt:**
   - Give promo code `Apply` buttons a realistic `~700ms` `Checking…` delay before revealing the discount row and transitioning `✓ Applied` into a **restrained neutral-ink confirmation pop halo** (avoid painting the input, apply button, total, AND Pay CTA all green — keep accent green disciplined for the discount strip and primary `Pay` CTA!).
   - Keep the primary `Pay` confirmation crisp and high-trust via a **Google Pay-style circular ring + stroke-draw checkmark + expanding ripple (`~520ms` verify → pill confirmation morph)** leading smoothly into the **Two-Beat Exit → Enter Order Receipt**.
+
+---
+
+## 17. Flagship Product Launch & Keynote Teaser Grammar
+When designing a launch or teaser page introducing a flagship hardware or consumer product, **never fall back to a SaaS catalog, reseller checkout card, or boxed KPI grid**:
+- **Minimal Keynote Sub-Navbar (`52–54px`):** Product name + generation tag on the left, quiet chapter anchors (`Overview · Silicon · Display · Performance`) centered or right-grouped, and a single crisp `Reserve` pill — no cart counters, search boxes, or dashboard chrome.
+- **Full-Bleed Feathered Hero + Scroll-Scrubbed Pinned Reveal (`240–280vh`):** Open on studio-lit product photography feathered seamlessly into obsidian (`mask-image: radial-gradient(...)`). Scroll progress continuously cross-dissolves teaser profile → full reveal across 3 concise keynote beats paired with a clickable vertical chapter rail.
+- **Open Monumental Specs & Comparative Benchmark Bars:** Replace boxed stat cards with open hairline columns featuring mechanical water-meter rolling digits (`16`, `546`, `2.8x`), and pair a frosted workload switcher with uncluttered horizontal comparative bars + one oversized rolling multiplier callout (`Up to 2.8x`).
+- **Pre-Order Reservation Modal:** Keep checkout off the theatrical canvas; launch a calm centered reservation modal from `Reserve` CTAs finishing with a Google Pay-style confirmation ring → Two-Beat Launch Pass.
+
+---
+
+## 18. Interactive Workspaces, Kanban, Schedules & Context Menus
+- **Flexible Drag-and-Drop Kanban (`W1`):** Calculate pointer midpoint against every sibling card during `dragover` to move a live dashed insertion slot **above or below any card** (supporting both intra-column reordering and cross-column placement). Pair with subtle drag tilt (`1.6–2deg`), spring landing settle + column count bump, cross-column FLIP flight on quick-advance clicks, and inline `+ Add task` input rows.
+- **Editorial Week Schedule + Anchored Popover (`W2`):** Navigate weeks with an unhurried directional slide (`~680ms`, `±42px`). Clicking any scheduled block must open a **floating anchored inspector popover directly beside that clicked block** (with active ring, attendees, notes, and quick actions) rather than hiding details below the calendar.
+- **OS-Aware Frosted Contextual Right-Click Menu (`W3`):** Keep file/item rows clutter-free by placing secondary actions inside a frosted glass contextual menu (triggered via right-click or overflow icon) that **auto-detects Windows/Linux vs. macOS** shortcuts (`Ctrl+D`, `F2`, `Del` vs. `⌘D`, `↩`, `⌫`) and pairs deletion with an Undo banner.
+
+---
+
+## 19. Editorial Docs, Warm Code Blocks & Scroll-Spy Changelogs
+- **Warm-Obsidian Code Block (`D1`):** Use restrained warm-ink syntax tokens (never neon synthwave), a frosted language switcher, clickable line-focus highlight, and a fixed-width zero-jitter `Copy → ✓ Copied` morph.
+- **Full-Border Callouts (`D2`):** Frame *Note*, *Tip*, and *Caution* admonitions with subtle full `1px` tonal borders and minimal SVG icons — never thick `border-left: 4–5px` yellow/red stripes or emojis.
+- **Scroll-Spy Release Changelog (`D3`):** Pair a scrollable changelog/docs pane (with bottom scroll-tail padding so the final section can always activate) with a left-rail gliding active indicator locked briefly (`~440ms`) during programmatic TOC clicks to prevent flicker.
+
+---
+
+## 20. Notifications, Activity Timelines & Threaded Comments
+- **Swipe / Overflow Icon-Only Notification Popover (`A1`):** Keep notification rows (and inbox/mobile list items) clean at rest with a subtle `⋯` overflow button **and** left-drag swipe revealing a **color-coded icon-only action tray** (`Clock / Snooze` warm amber, `Bell-Off / Mute` muted crimson, `Check / Read` pine green with tooltips). Dismiss rows via an **unhurried horizontal slide-off (`~580ms`) → smooth gap collapse (`~420ms`)**, cascade `"Mark all read"` rows off sequentially (`~130ms` stagger), and reveal a framed `.empty-emblem` *"All caught up"* state with Undo.
+- **Grouped Chronological Activity Timeline (`A2`):** Group updates under *Today / Yesterday* along a thin vertical hairline, expose full colleague names on avatar hover (`data-name`), and provide a frosted `All / Mentions` filter.
+- **Alive Threaded Comments (`A3`):** Animate frosted `@Mention` pickers smoothly on open/close, spring-enter newly posted comments, and update emoji-free endorsement chips (`+1 Helpful`, `Approved`) **in-place** (without rebuilding parent HTML) with burst pop + vertical count roll.
+
+---
+
+## 21. Calm Error Pages, Offline Recovery & Permission Gates
+- **Architectural `404` (`E1`):** Use a framed `.empty-emblem` icon, plain-English headline, and a live instant quick-jump route filter — zero sad robot clipart.
+- **Graceful Offline & Rate-Limit Recovery (`E2`):** Present non-panicked status bars confirming drafts are safe, showing an automatic retry countdown + kinetic `"Retry now"` button that transitions via a Two-Beat swap back into the synced state.
+- **Restrained Permission Gate (`E3`):** Replace harsh red `403 FORBIDDEN` screens with a calm locked `.empty-emblem`, clear owner attribution, and a 1-click `"Request access"` flow (`Sending… → ✓ Sent` → Two-Beat confirmation card).

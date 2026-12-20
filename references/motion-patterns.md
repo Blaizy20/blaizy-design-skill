@@ -155,3 +155,18 @@ When clicking a compact tile to read an article or detailed record:
 - **Delayed Promo Validation + Google Pay-Style Payment Confirmation:**
   - Give promo code `Apply` actions a realistic server-read pause (`~650ms–750ms` spinner `"Checking"`) before popping `✓ Applied` with a subtle **neutral-ink confirmation halo** (preventing green overload across neighboring controls) and revealing the discount strip.
   - For checkout `Pay` buttons, favor a **Google Pay-style crisp confirmation morph** over sluggish multi-second progress bars: brief `~520ms` confirming spinner → pill radius morph + SVG circular ring draw (`440ms`) + stroke-draw checkmark + soft expanding confirmation ripple → clean Two-Beat Exit → Enter transition into the Order Receipt.
+
+---
+
+## 11. Flagship Launch Scrubbing, Workspace Drag-Drop & Unhurried Row Dismissals
+
+- **Scroll-Scrubbed Launch Reveals (`rAF`-Throttled `0 → 1`):**
+  - Pin a full-viewport hardware showcase inside a `240–280vh` chapter and compute normalized scroll progress `p` inside `requestAnimationFrame`. Cross-dissolve and scale teaser → illuminated reveal layers continuously while stepping keynote beat captions and a clickable vertical progress rail.
+- **Kanban Drop Landing, Cross-Column FLIP & Unhurried Calendar Slides:**
+  - During drag-and-drop, dynamically reposition a dashed `.kanban-drop-slot` above or below whichever sibling card's vertical midpoint the pointer crosses. On drop, animate the placed card with a tactile spring landing settle (`translateY(-10px) scale(1.04) rotate(-1.4deg) → 0`, `520ms`) and bump the target column count badge; on button-driven column advances, fly the card across columns using FLIP (`getBoundingClientRect` before/after).
+  - Slide week/month calendar grids directionally at an unhurried **`~650ms–700ms`** (`±42px`, `cubic-bezier(0.22, 1, 0.36, 1)`) so users effortlessly follow temporal direction, and pop event detail cards directly adjacent to the clicked block (`scale(0.92) → 1`, `280ms` spring).
+- **Unhurried Swipe-Tray & Slide-Off Notification Dismissal:**
+  - Open icon-only row action trays (`⋯` click or left swipe) with a calm **`~500ms–540ms`** silk glide.
+  - Dismiss notification rows in two distinct, legible beats (never blazingly fast): first **slide horizontally off-screen (`translateX(-112%); opacity: 0` over `~580ms`)**, then **smoothly collapse the leftover row height & flex gap (`~420ms`)**. For bulk `"Mark all read"`, stagger each row's horizontal slide-off by **`~130ms`** before transitioning into the framed empty caught-up state.
+- **In-Place Comment Endorsements & Smooth `@Mention` Popovers:**
+  - Transition `@Mention` pickers symmetrically (`opacity` + `translateY(8px) scale(0.95) → 0 / 1`, never abrupt `display: none`), spring-enter newly posted comments, and mutate endorsement chip state & counters **in-place** so burst pops (`scale(0.9 → 1.1 → 1)`) and vertical number flips complete cleanly without DOM resets.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   blaizy-design-skill (v1.5.1) · Drop-In Starter Tokens & Motion Primitives
+   blaizy-design-skill (v1.6) · Drop-In Starter Tokens & Motion Primitives
    Copy or import the palette block that matches your product domain, plus
    the kinetic button, two-beat transition, stepper, and scrollbar rules.
    Note: Never override an existing project's established palette without
@@ -325,6 +325,30 @@ html {
   width: 48px; height: 48px; border-radius: 14px; background: var(--surface);
   border: 1px solid var(--border); color: var(--accent); display: grid; place-items: center;
   box-shadow: 0 8px 20px -10px rgba(20, 24, 22, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   8. v1.6 Workspace Drop Settle, Unhurried Row Slide-Off & Admonition Frame
+   -------------------------------------------------------------------------- */
+
+.card-drop-settle { animation: cardDropSettle 0.52s var(--ease-spring) both; }
+@keyframes cardDropSettle {
+  0% { opacity: 0.72; transform: translateY(-10px) scale(1.04) rotate(-1.4deg); border-color: var(--accent); }
+  60% { opacity: 1; transform: translateY(2px) scale(0.99) rotate(0.3deg); border-color: var(--accent); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+.row-slide-dismiss {
+  overflow: hidden;
+  transition: transform 0.58s var(--ease-silk), opacity 0.48s ease, height 0.42s var(--ease-silk),
+              margin-bottom 0.42s var(--ease-silk), border-color 0.3s ease;
+}
+.row-slide-dismiss.is-sliding-off { transform: translateX(-112%); opacity: 0; pointer-events: none; }
+.row-slide-dismiss.is-collapsing { height: 0 !important; border-top-width: 0 !important; border-bottom-width: 0 !important; border-color: transparent !important; }
+
+.admonition {
+  display: flex; align-items: flex-start; gap: 11px; padding: 13px 15px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 13px;
 }
 
 @media (prefers-reduced-motion: reduce) {
