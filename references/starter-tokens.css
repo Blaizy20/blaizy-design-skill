@@ -1,0 +1,300 @@
+/* ==========================================================================
+   blaizy-design-skill (v1.5) · Drop-In Starter Tokens & Motion Primitives
+   Copy or import the palette block that matches your product domain, plus
+   the kinetic button, two-beat transition, stepper, and scrollbar rules.
+   Note: Never override an existing project's established palette without
+   explicit user consent (see SKILL.md Scope & Existing-Project Caution).
+   ========================================================================== */
+
+:root {
+  /* Typography Stacks (Fraunces / Editorial Serif + Plus Jakarta Sans + Inter tnum) */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Purposeful Motion Curves */
+  --ease-crisp: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Curated Surface Palettes (Pick ONE Light + Warm Obsidian Dark)
+   -------------------------------------------------------------------------- */
+
+/* Light A (Default): Warm Architectural Paper */
+html[data-theme="light"],
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-hover: #faf9f6;
+  --recessed: #eeede7;
+  --recessed-deep: #e4e2d9;
+  --border: #dfddd4;
+  --border-strong: #c8c5b8;
+  --ink: #141816;
+  --ink-2: #494f4b;
+  --ink-3: #6e7470;
+  --accent: #165b46;
+  --accent-hover: #104635;
+  --accent-soft: rgba(22, 91, 70, 0.095);
+  --accent-solid-soft: #e6f0ec;
+  --accent-border: rgba(22, 91, 70, 0.28);
+  --accent-ink: #ffffff;
+
+  /* Harmonious 4-step chart palette + 4-step single-hue heatmap ramp */
+  --chart-1: #165b46;
+  --chart-2: #3b4640;
+  --chart-3: #a67c47;
+  --chart-4: #c4c1b5;
+  --heat-0: #e8e6de;
+  --heat-1: #bfd8ce;
+  --heat-2: #7ab19d;
+  --heat-3: #3c826b;
+  --heat-4: #165b46;
+
+  --ok: #165b46;
+  --ok-bg: rgba(22, 91, 70, 0.1);
+  --warn: #9a6312;
+  --warn-bg: rgba(154, 99, 18, 0.11);
+  --danger: #b4342d;
+  --danger-hover: #962822;
+  --danger-soft: rgba(180, 52, 45, 0.055);
+  --danger-border: rgba(180, 52, 45, 0.32);
+
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(245, 244, 240, 0.54) 100%);
+  --glass-pill-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-rim: rgba(20, 24, 22, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
+  --glass-shadow: 0 10px 26px -10px rgba(20, 24, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+/* Light B (Optional): Crisp Swiss Studio */
+html[data-palette="swiss"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --recessed: #eff1f5;
+  --border: #e1e5ed;
+  --ink: #10131a;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --accent-solid-soft: #e8eefc;
+  --accent-border: rgba(29, 78, 216, 0.28);
+  --accent-ink: #ffffff;
+}
+
+/* Light C (Optional): Archival Cream & Terracotta */
+html[data-palette="archival"] {
+  --bg: #fbf8f2;
+  --surface: #ffffff;
+  --recessed: #f2ece0;
+  --border: #e2d9c8;
+  --ink: #1c1917;
+  --accent: #b54524;
+  --accent-hover: #97371b;
+  --accent-soft: rgba(181, 69, 36, 0.1);
+  --accent-solid-soft: #f6e7e1;
+  --accent-border: rgba(181, 69, 36, 0.3);
+  --accent-ink: #ffffff;
+}
+
+/* Dark (Default Dark — ZERO Blue-Slate/Indigo!): Warm Obsidian & Brass */
+html[data-theme="dark"] {
+  --bg: #0f0f0d;
+  --surface: #181714;
+  --surface-hover: #211f1b;
+  --recessed: #131210;
+  --recessed-deep: #0b0b09;
+  --border: #2c2a24;
+  --border-strong: #413e35;
+  --ink: #f3efe6;
+  --ink-2: #bdb7a9;
+  --ink-3: #8c8679;
+  --accent: #d9b677;
+  --accent-hover: #e5c68e;
+  --accent-soft: rgba(217, 182, 119, 0.12);
+  --accent-solid-soft: #2b261d;
+  --accent-border: rgba(217, 182, 119, 0.35);
+  --accent-ink: #14120e;
+
+  --chart-1: #d9b677;
+  --chart-2: #74a690;
+  --chart-3: #c48464;
+  --chart-4: #4d4940;
+  --heat-0: #22201b;
+  --heat-1: #473c28;
+  --heat-2: #76613d;
+  --heat-3: #aa8c58;
+  --heat-4: #d9b677;
+
+  --ok: #74c29e;
+  --ok-bg: rgba(116, 194, 158, 0.14);
+  --warn: #e2b866;
+  --warn-bg: rgba(226, 184, 102, 0.14);
+  --danger: #e2746c;
+  --danger-hover: #ec8780;
+  --danger-soft: rgba(226, 116, 108, 0.08);
+  --danger-border: rgba(226, 116, 108, 0.35);
+
+  --glass-bg: linear-gradient(155deg, rgba(36, 33, 27, 0.72) 0%, rgba(18, 17, 14, 0.56) 100%);
+  --glass-pill-bg: rgba(54, 50, 42, 0.8);
+  --glass-border: rgba(243, 239, 230, 0.18);
+  --glass-rim: rgba(243, 239, 230, 0.13);
+  --glass-highlight: rgba(243, 239, 230, 0.16);
+  --glass-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 239, 230, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   2. Tabular Numerals & Muted Themed Scrollbars
+   -------------------------------------------------------------------------- */
+
+.tnum {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+/* --------------------------------------------------------------------------
+   3. Kinetic Action Buttons (flex-shrink: 0 Safety + Directional Icon Motion)
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  transition: transform 0.28s var(--ease-spring), background-color 0.24s var(--ease-silk), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--ink) 5.5%, transparent);
+  transform: translateX(-101%);
+  transition: transform 0.38s var(--ease-silk);
+}
+
+.btn:hover:not(:disabled)::before { transform: translateX(0); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); }
+.btn:active:not(:disabled) { transform: translateY(0.5px) scale(0.965); transition-duration: 0.1s; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary::before {
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.btn-ico { display: inline-flex; transition: transform 0.32s var(--ease-spring); }
+.btn:hover:not(:disabled) .ico-right { transform: translateX(3.5px); }
+.btn:hover:not(:disabled) .ico-left { transform: translateX(-3.5px); }
+.btn:hover:not(:disabled) .ico-spin-ccw { transform: rotate(-165deg); }
+.btn:hover:not(:disabled) .ico-tilt { transform: rotate(-12deg) translateY(-1px); }
+
+@keyframes btnPop { 0% { transform: scale(0.95); } 55% { transform: scale(1.035); } 100% { transform: scale(1); } }
+.btn.is-confirmed { animation: btnPop 0.42s var(--ease-spring); }
+
+.check-draw-path { stroke-dasharray: 22; stroke-dashoffset: 22; animation: drawStroke 0.36s var(--ease-silk) forwards; }
+@keyframes drawStroke { to { stroke-dashoffset: 0; } }
+
+/* --------------------------------------------------------------------------
+   4. Two-Beat Before -> After State Transitions (No Blink-Swaps)
+   -------------------------------------------------------------------------- */
+
+.state-exiting {
+  opacity: 0;
+  transform: scale(0.97) translateY(-6px);
+  transition: opacity 0.23s var(--ease-silk), transform 0.23s var(--ease-silk);
+}
+
+.state-entering { animation: stateEnter 0.42s var(--ease-silk) both; }
+@keyframes stateEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stagger-1 { animation: fadeSlideUp 0.36s var(--ease-silk) 0.06s both; }
+.stagger-2 { animation: fadeSlideUp 0.38s var(--ease-silk) 0.14s both; }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Zero-Overlap Persistent Connected Stepper (Opaque Fill + Surface Halo)
+   -------------------------------------------------------------------------- */
+
+.stepper-track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; isolation: isolate; }
+.stepper-rail { position: absolute; top: 14px; left: 16.66%; right: 16.66%; height: 2px; background: var(--border); z-index: 0; pointer-events: none; }
+.stepper-rail-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.48s var(--ease-silk); }
+.step-node {
+  position: relative; z-index: 2; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong); background: var(--surface); box-shadow: 0 0 0 5px var(--surface);
+  display: grid; place-items: center;
+  transition: transform 0.38s var(--ease-spring), background-color 0.28s ease, border-color 0.28s ease;
+}
+.step-node-wrap.is-active .step-node {
+  transform: scale(1.24); background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 8px var(--accent-soft);
+}
+.step-node-wrap.is-done .step-node {
+  background: var(--accent-solid-soft); border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 5px var(--surface);
+}
+
+/* --------------------------------------------------------------------------
+   6. Google Pay-Style Circular Confirmation Ring + Reduced-Motion Safety
+   -------------------------------------------------------------------------- */
+
+.gpay-circle { stroke-dasharray: 64; stroke-dashoffset: 64; animation: drawCircle 0.44s var(--ease-silk) forwards; }
+@keyframes drawCircle { to { stroke-dashoffset: 0; } }
+
+.gpay-pulse {
+  position: absolute; inset: -4px; border-radius: 50%; border: 2px solid currentColor; opacity: 0;
+  animation: gpayRipple 0.62s var(--ease-silk) 0.14s forwards; pointer-events: none;
+}
+@keyframes gpayRipple {
+  0% { transform: scale(0.7); opacity: 0.65; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

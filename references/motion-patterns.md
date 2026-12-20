@@ -136,3 +136,18 @@ When clicking a compact tile to read an article or detailed record:
   - When paging inside a media lightbox (`←` / `→` / dot pills), animate plates directionally (`plateSwapNext` / `plateSwapPrev`, `±22px` over `380ms`) paired with spring-expanding dot indicators (`8px → 24px`) while keeping the modal backdrop rock-steady without re-flashing.
   - Inside multi-step wizard modals, keep the stepper rail & step nodes **mounted persistently** across step changes so rail width fills smoothly (`0% → 50% → 100%`) and active circles enlarge organically while only the inner step body slides directionally (`±22px`) — and animate modal close (`scale(1 → 0.94)`, backdrop fade) symmetrically with modal open.
   - For auto-cycling product showcase galleries (such as the right panel of a 50/50 split sign-in screen), mount all slides inside a real horizontal **`overflow: hidden` flex carousel track** gliding physically side-to-side (`translate3d(-idx * 100%, 0, 0)` over `640ms` with subtle depth scale), driven by clickable linear progress bars that pause seamlessly on `:hover`.
+
+---
+
+## 10. Data Viz Transitions, Variant Cross-Morphs & Payment Confirmations
+
+- **Persistent Chart DOM & Smooth Data Morphs:**
+  - Animate area/line paths drawing smoothly left-to-right (`stroke-dashoffset` over `~850ms`) when switching timeframes (`7D / 30D / 90D`), keeping SVG `viewBox` matched to container width and X-axis text in native HTML so tooltips track crisply along hairlines without stretched typography.
+  - Keep bar-chart and ring-chart DOM nodes **mounted persistently** across clicks and period toggles: clicking a bar triggers a spring `scaleY` bounce (`0.92 → 1.07 → 1`) and focal tint shift; toggling ring periods (`Q3 ↔ Q4`) smoothly interpolates `stroke-dasharray` / `stroke-dashoffset` (`680ms`) paired with an eased numeric odometer center readout (`~320ms`).
+- **Slot-Rolling Pricing & Odometer Subtotals:**
+  - Use the anti-overlap slot-roll mask (clearing any exiting nodes before appending the next value) for `Monthly ↔ Annual` SaaS price transitions, and ease bag subtotals smoothly across `~340ms` on quantity changes or item removal (preceded by a `230ms` rightward slide-out + Undo banner).
+- **Layered Product Variant Cross-Morph:**
+  - When toggling finishes or editions, cross-slide the incoming plate (`scale(0.95) translateX(16px) → scale(1) translateX(0)`, `480ms`) while receding the departing layer (`scale(1.04) translateX(-16px)`, `360ms`) beneath a subtle diagonal specular glint sweep (`650ms`).
+- **Delayed Promo Validation + Google Pay-Style Payment Confirmation:**
+  - Give promo code `Apply` actions a realistic server-read pause (`~650ms–750ms` spinner `"Checking"`) before popping `✓ Applied` with a subtle **neutral-ink confirmation halo** (preventing green overload across neighboring controls) and revealing the discount strip.
+  - For checkout `Pay` buttons, favor a **Google Pay-style crisp confirmation morph** over sluggish multi-second progress bars: brief `~520ms` confirming spinner → pill radius morph + SVG circular ring draw (`440ms`) + stroke-draw checkmark + soft expanding confirmation ripple → clean Two-Beat Exit → Enter transition into the Order Receipt.
