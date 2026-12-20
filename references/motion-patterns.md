@@ -105,7 +105,7 @@ When clicking a compact tile to read an article or detailed record:
   1. Snapshot the trigger's exact `getBoundingClientRect()`.
   2. Mount the centered Command Palette dialog and measure its resting `endRect`.
   3. Invert the palette box via `translate3d(dx, dy, 0) scale(startW / endW, startH / endH)` so it begins pixel-aligned right on top of the clicked search bar, then glide smoothly (`~380ms cubic-bezier(0.22, 1, 0.36, 1)`) to center while the backdrop fades gently in and the command list unfolds underneath.
-  4. On close, glide smoothly back toward the originating trigger whenever it remains visible in the viewport.
+  4. On close (`Esc`, backdrop click, or selecting a command), fade the result list and **reverse-glide the palette smoothly back into the originating search bar trigger's exact `getBoundingClientRect()`** (`translate3d(dx, dy, 0) scale(sx, sy)`, `~340ms cubic-bezier(0.22, 1, 0.36, 1)`) before hiding — never snap it shut abruptly.
 
 ---
 
@@ -132,6 +132,7 @@ When clicking a compact tile to read an article or detailed record:
 - **Fluid Word-Reveal AI Streaming & Quiet Thinking Shimmer:**
   - Reveal streamed tokens gently (`translateY(3px) → 0; opacity: 0 → 1` over `220ms`), inserting **explicit text-node spaces between word spans** so `inline-block` elements never collapse inter-word spacing mid-stream, and drop inline citations (`[1]`, `[2]`) live in place to prevent any end-of-stream text flash.
   - Animate quiet thinking traces using a subtle monochrome `background-clip: text` luminance wave while stepping sequentially down a vertical connecting rail into stroke-draw checkmarks.
-- **Directional Lightboxes & Hover-Pausable Product Showcases:**
-  - When paging inside a media lightbox (`←` / `→` / dot pills), animate plates directionally (`plateSwapNext` / `plateSwapPrev`, `±22px` over `380ms`) paired with spring-expanding dot indicators (`8px → 24px`).
-  - For auto-cycling product showcase carousels (such as the right panel of a 50/50 split sign-in screen), animate linear progress bars (`4s–5s` per slide) that automatically pause (`animation-play-state: paused`) on `:hover` and respond immediately when a user clicks any slide bar.
+- **Directional Lightboxes, Persistent Wizard Steppers & Horizontal Sliding Showcases:**
+  - When paging inside a media lightbox (`←` / `→` / dot pills), animate plates directionally (`plateSwapNext` / `plateSwapPrev`, `±22px` over `380ms`) paired with spring-expanding dot indicators (`8px → 24px`) while keeping the modal backdrop rock-steady without re-flashing.
+  - Inside multi-step wizard modals, keep the stepper rail & step nodes **mounted persistently** across step changes so rail width fills smoothly (`0% → 50% → 100%`) and active circles enlarge organically while only the inner step body slides directionally (`±22px`) — and animate modal close (`scale(1 → 0.94)`, backdrop fade) symmetrically with modal open.
+  - For auto-cycling product showcase galleries (such as the right panel of a 50/50 split sign-in screen), mount all slides inside a real horizontal **`overflow: hidden` flex carousel track** gliding physically side-to-side (`translate3d(-idx * 100%, 0, 0)` over `640ms` with subtle depth scale), driven by clickable linear progress bars that pause seamlessly on `:hover`.
